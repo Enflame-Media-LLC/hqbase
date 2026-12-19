@@ -1,0 +1,4 @@
+self-hosted-runner:
+  labels:
+    - hqbase-fallback
+    - blacksmith-8vcpu-ubuntu-2604
