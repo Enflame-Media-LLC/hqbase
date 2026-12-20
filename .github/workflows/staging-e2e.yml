@@ -20,10 +20,9 @@ concurrency:
 
 jobs:
   runner-pool:
-    permissions: {}
+    permissions:
+      actions: write
     uses: ./.github/workflows/runner-pool.yml
-    with:
-      isolated: ${{ vars.ISOLATED_RUNNERS == 'true' }}
 
   fresh-install:
     needs: runner-pool

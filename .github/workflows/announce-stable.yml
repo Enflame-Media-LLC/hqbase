@@ -18,10 +18,9 @@ concurrency:
 
 jobs:
   runner-pool:
-    permissions: {}
+    permissions:
+      actions: write
     uses: ./.github/workflows/runner-pool.yml
-    with:
-      isolated: ${{ vars.ISOLATED_RUNNERS == 'true' }}
 
   announce:
     if: github.ref_name == 'main'
