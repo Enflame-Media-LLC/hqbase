@@ -11,8 +11,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  runner-pool:
+    permissions:
+      actions: read
+    uses: ./.github/workflows/runner-pool.yml
+
   publish:
-    runs-on: ubuntu-latest
+    needs: runner-pool
+    runs-on: ${{ fromJSON(needs.runner-pool.outputs.labels) }}
     permissions:
       contents: read
       id-token: write

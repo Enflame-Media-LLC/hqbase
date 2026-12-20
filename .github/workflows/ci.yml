@@ -9,8 +9,14 @@ permissions:
   contents: read
 
 jobs:
+  runner-pool:
+    permissions:
+      actions: read
+    uses: ./.github/workflows/runner-pool.yml
+
   quality:
-    runs-on: ubuntu-latest
+    needs: runner-pool
+    runs-on: ${{ fromJSON(needs.runner-pool.outputs.labels) }}
     env:
       BETTER_AUTH_SECRET: ci-auth-secret-not-used-in-production
     steps:
