@@ -13,7 +13,7 @@ concurrency:
 jobs:
   runner-pool:
     permissions:
-      actions: write
+      actions: read
     uses: ./.github/workflows/runner-pool.yml
 
   publish:
